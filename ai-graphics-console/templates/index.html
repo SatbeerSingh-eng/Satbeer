@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nemotron Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="console">
+
+  <!-- STATUS BAR -->
+  <header class="statusbar">
+    <div class="statusbar__id">
+      <span class="statusbar__mark">◈</span>
+      <span class="statusbar__title">NEMOTRON&nbsp;CONSOLE</span>
+    </div>
+    <div class="statusbar__mid">
+      <span class="model-badge">nemotron-3-ultra-550b-a55b</span>
+    </div>
+    <div class="statusbar__state">
+      <span class="state-dot" id="stateDot"></span>
+      <span id="stateLabel">IDLE</span>
+    </div>
+  </header>
+
+  <!-- SIGNAL SCOPE -->
+  <section class="scope-panel">
+    <div class="scope-panel__label">
+      <span>SIGNAL</span>
+      <span class="scope-panel__sub" id="tokenCount">0 tok</span>
+    </div>
+    <canvas id="scope" class="scope-canvas"></canvas>
+  </section>
+
+  <!-- TRACE + OUTPUT -->
+  <section class="dual-panel">
+    <div class="panel trace-panel">
+      <div class="panel__label">
+        <span>REASONING TRACE</span>
+        <span class="panel__sub">internal</span>
+      </div>
+      <div class="panel__body" id="traceBody">
+        <p class="placeholder">— no signal —</p>
+      </div>
+    </div>
+
+    <div class="panel output-panel">
+      <div class="panel__label">
+        <span>OUTPUT</span>
+        <span class="panel__sub">final</span>
+      </div>
+      <div class="panel__body" id="outputBody">
+        <p class="placeholder">Transmit a prompt to receive a response.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INPUT CONSOLE -->
+  <footer class="input-console">
+    <span class="input-console__prompt">&gt;</span>
+    <input
+      type="text"
+      id="promptInput"
+      class="input-console__field"
+      placeholder="Ask the model something…"
+      autocomplete="off"
+    />
+    <button id="transmitBtn" class="transmit-btn">TRANSMIT</button>
+  </footer>
+
+  <p class="footnote">Reasoning is preserved across turns and sent back to the model unmodified, so follow-ups continue the same chain of thought.</p>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
